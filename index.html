@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>I'm So Sorry | Dear Kanyanat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&family=Inter:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Sarabun', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #fecdd3 100%);
+            overflow: hidden;
+            touch-action: manipulation;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .cursive { font-family: 'Dancing Script', cursive; }
+        .sarabun { font-family: 'Sarabun', sans-serif; }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(225, 29, 72, 0.15);
+        }
+
+        .loading-bar {
+            width: 0%;
+            height: 4px;
+            background: #fb7185;
+            transition: width 0.8s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .heart-fall {
+            position: absolute;
+            top: -50px;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 50;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .btn-love {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .btn-love:active {
+            transform: scale(0.95);
+        }
+
+        .screen-content {
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .photo-frame {
+            position: relative;
+            padding: 10px;
+            background: white;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+            transform: rotate(-2deg);
+        }
+
+        #btnNo {
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        /* Responsive adjustments for desktop */
+        @media (min-width: 768px) {
+            .glass-panel {
+                padding: 3rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center">
+
+    <div id="topLoading" class="loading-bar"></div>
+
+    <!-- Main Responsive Wrapper -->
+    <div class="w-full max-w-[95%] sm:max-w-md lg:max-w-lg h-[90vh] md:h-[85vh] relative">
+        
+        <!-- Screen 1: The Invitation -->
+        <div id="screen1" class="screen-content z-30">
+            <div class="glass-panel p-6 sm:p-8 rounded-[2.5rem] text-center w-full">
+                <h2 class="text-rose-400 text-[10px] tracking-[0.3em] uppercase mb-6 font-semibold">Message for Kanyanat</h2>
+                
+                <div class="photo-frame mb-8 mx-auto w-fit">
+                    <img src="https://img1.pic.in.th/images/635141260_1962372197706162_3738110909276000881_n.jpg" 
+                         alt="Flower Bouquet" 
+                         class="w-44 h-44 sm:w-56 sm:h-56 object-cover rounded-sm">
+                </div>
+
+                <h1 class="cursive text-4xl sm:text-5xl lg:text-6xl text-rose-500 mb-3">Dear กัญญณัฐ</h1>
+                <p class="text-gray-500 text-sm sm:text-base mb-10 sarabun leading-relaxed">มีข้อความสำคัญส่งถึงคุณ<br> รบกวนกดเปิดหน่อยนะ</p>
+
+                <button onclick="processTransition(1, 2)" class="btn-love bg-rose-500 text-white font-semibold py-4 px-10 rounded-2xl shadow-xl shadow-rose-200 w-full text-base sm:text-lg">
+                    เปิดอ่านข้อความ
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 2: The Apology -->
+        <div id="screen2" class="screen-content opacity-0 pointer-events-none translate-y-12">
+            <div class="glass-panel p-6 sm:p-8 rounded-[2.5rem] text-center w-full relative overflow-hidden">
+                
+                <div class="w-20 h-20 sm:w-24 sm:h-24 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-4 p-1 border-2 border-rose-100">
+                    <img src="https://img2.pic.in.th/668130619_2162505407899638_6346014451812619309_n.jpg" 
+                         alt="Pinky Promise" 
+                         class="w-full h-full rounded-full object-cover">
+                </div>
+
+                <h2 class="cursive text-4xl text-rose-500 mb-2">I'm So Sorry...</h2>
+                <h3 class="text-rose-400 font-bold mb-4 tracking-tighter">"I LOVE YOU"</h3>
+                
+                <div class="space-y-4 text-gray-700 text-sm sm:text-base leading-relaxed mb-8 sarabun px-2 sm:px-4">
+                    <p>Dear กัญญณัฐ เค้าขอโทษจริงๆ ที่ทำอะไรไม่คิด และใช้อารมณ์ตัดสินใจจนทำให้เราต้องเลิกกัน</p>
+                    <p class="font-semibold text-rose-600">กลับมาเริ่มต้นใหม่ด้วยกันอีกครั้งได้ไหม?</p>
+                    <p>หลังจากนี้เค้าทำอะไรเค้าจะคิดดีๆ นะ คืนดีกันนะ...</p>
+                </div>
+
+                <!-- Buttons Area -->
+                <div id="buttonContainer" class="flex flex-col gap-3 w-full relative h-36 justify-end">
+                    <button id="btnYes" onclick="processTransition(2, 3)" 
+                            class="btn-love bg-rose-500 text-white font-bold py-4 px-8 rounded-2xl shadow-lg z-20 w-full text-base">
+                        คืนดีกันนะ ❤️
+                    </button>
+                    
+                    <button id="btnNo" 
+                            onmouseover="moveNoButton()" 
+                            onclick="moveNoButton()"
+                            ontouchstart="moveNoButton()"
+                            class="btn-love bg-white text-gray-400 border border-gray-100 py-3 px-8 rounded-2xl text-xs z-10">
+                        ปฏิเสธ
+                    </button>
+                </div>
+                
+                <p id="alertMsg" class="text-rose-400 text-[10px] mt-4 opacity-0 transition-opacity sarabun italic">
+                    (ระบบแจ้งเตือน: ไม่สามารถปฏิเสธความรักครั้งนี้ได้นะคะ)
+                </p>
+            </div>
+        </div>
+
+        <!-- Screen 3: Happiness -->
+        <div id="screen3" class="screen-content opacity-0 pointer-events-none translate-y-12">
+            <div class="glass-panel p-8 sm:p-10 rounded-[2.5rem] text-center w-full">
+                <div class="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span class="text-5xl animate-bounce">❤️</span>
+                </div>
+                
+                <h1 class="cursive text-5xl text-rose-600 mb-6">รักที่สุดเลย อ้วนของเค้า</h1>
+                
+                <div class="text-gray-700 sarabun space-y-4 mb-8">
+                    <p class="text-xl font-semibold">ขอบคุณที่ให้โอกาสเค้านะ</p>
+                    <p class="text-sm opacity-80">หลังจากนี้เค้าทำอะไรเค้าจะคิดดีๆ</p>
+                    <p class="text-rose-500 font-bold">I LOVE YOU SO MUCH NA JUBJUB</p>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-rose-100">
+                    <p class="text-rose-400 cursive text-3xl">Together Forever</p>
+                    <p class="text-gray-400 text-[10px] mt-4 tracking-[0.4em] uppercase font-bold">Our New Beginning</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let noButtonCount = 0;
+
+        function processTransition(from, to) {
+            const current = document.getElementById(`screen${from}`);
+            const next = document.getElementById(`screen${to}`);
+            const loader = document.getElementById('topLoading');
+
+            loader.style.transition = 'none';
+            loader.style.width = '0%';
+            
+            setTimeout(() => {
+                loader.style.transition = 'width 0.8s ease-in-out';
+                loader.style.width = '100%';
+            }, 10);
+
+            setTimeout(() => {
+                current.style.opacity = '0';
+                current.style.pointerEvents = 'none';
+                current.style.transform = 'translateY(-30px)';
+                
+                setTimeout(() => {
+                    loader.style.transition = 'none';
+                    loader.style.width = '0%';
+                    
+                    next.style.opacity = '1';
+                    next.style.pointerEvents = 'auto';
+                    next.style.transform = 'translateY(0)';
+                    
+                    if (to === 3) startHeartRain();
+                }, 400);
+            }, 600);
+        }
+
+        function moveNoButton() {
+            const btnNo = document.getElementById('btnNo');
+            const alert = document.getElementById('alertMsg');
+            noButtonCount++;
+
+            if (noButtonCount < 5) {
+                // Move the button to a random position within the container
+                const x = Math.random() * 150 - 75;
+                const y = Math.random() * -100 - 50;
+                btnNo.style.transform = `translate(${x}px, ${y}px)`;
+            } else {
+                // After 5 attempts, make it disappear and show alert
+                btnNo.style.opacity = '0';
+                btnNo.style.pointerEvents = 'none';
+                alert.style.opacity = '1';
+                
+                const btnYes = document.getElementById('btnYes');
+                btnYes.innerHTML = "ตกลงคืนดีกันนะอ้วน";
+                btnYes.style.transform = "scale(1.1)";
+                btnYes.style.boxShadow = '0 20px 40px rgba(244, 63, 94, 0.4)';
+            }
+        }
+
+        function startHeartRain() {
+            const hearts = ['🌸', '🌸', '🌸', '🌸', '🌸'];
+            const container = document.body;
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-fall');
+                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                
+                const size = (Math.random() * 20 + 20);
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = size + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 150);
+        }
+
+        document.addEventListener('touchstart', function (event) {
+            if (event.touches.length > 1) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
